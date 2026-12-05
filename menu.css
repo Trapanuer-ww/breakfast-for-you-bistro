@@ -49,3 +49,8 @@ textarea { width: 100%; font: inherit; }
   .card img { width: 64px; height: 60px; }
   .row { flex-wrap: wrap; gap: 4px 10px; }
 }
+.dish { border-bottom: 1px solid var(--rule); }
+.card { border-bottom: 0; }
+.ingredients { padding: 0 3px 10px; }
+.receipt { white-space: pre-line; line-height: 1.7; }
+button:disabled { background: #687164; cursor: default; }
