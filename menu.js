@@ -1,7 +1,7 @@
 const dishes = [
-  {name:'Сырники', photo:'syrniki', info:'Творожные, с золотистой корочкой', extras:['Домашняя сметана']},
+  {name:'Сырники', photo:'syrniki', info:'Из творога, с домашней сметаной', extras:['Домашняя сметана']},
   {name:'Рыбный боул', photo:'bowl', info:'Рыба, яйца и помидор', extras:['Яйца','Помидор']},
-  {name:'Брускетта', photo:'toast', info:'Хрустящий хлеб, рыбка, помидор и творожный сыр', extras:['Помидор','Творожный сыр']}
+  {name:'Брускетта', photo:'toast', info:'Поджаренный хлеб, рыба, помидор и творожный сыр', extras:['Помидор','Творожный сыр']}
 ];
 const el = id => document.getElementById(id);
 const choices = dishes.map(d => new Set(d.extras));
@@ -9,6 +9,8 @@ let current = 0;
 let message = '';
 el('cards').innerHTML = dishes.map((d,i) => `<label class="card"><input type="radio" name="dish" value="${i}" ${i===0?'checked':''}><img src="photos/${d.photo}.jpg" alt=""><strong>${d.name}</strong><small>${d.info}</small></label>`).join('');
 function showExtras(){
+  el('featured').src = 'photos/'+dishes[current].photo+'.jpg';
+  el('featured').alt = dishes[current].name;
   el('extras').replaceChildren(...dishes[current].extras.map(item => {
     const label = document.createElement('label');
     label.className = 'pill';
