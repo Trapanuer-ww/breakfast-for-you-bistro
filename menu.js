@@ -10,6 +10,7 @@ el('cards').innerHTML = dishes.map((dish, index) => `
     <label class="card">
       <input type="checkbox" name="dish" value="${index}" ${index === 0 ? 'checked' : ''}>
       <img src="photos/${dish.photo}.jpg" alt=""><strong>${dish.name}</strong><small>${dish.info}</small>
+      <span class="pick" aria-hidden="true"><span>Добавить</span><b>В заказе ✓</b></span>
     </label>
     <div class="ingredients options" role="group" aria-label="Ингредиенты блюда ${dish.name}" ${index === 0 ? '' : 'hidden'}>
       ${dish.extras.map(item => `<label class="pill"><input type="checkbox" name="extra-${index}" value="${item}" checked> ${item}</label>`).join('')}
@@ -28,9 +29,16 @@ el('cards').onchange = event => {
     el('featured').src = 'photos/' + dish.photo + '.jpg';
     el('featured').alt = dish.name;
   }
+  updateOrder(selected);
+};
+
+function updateOrder(selected) {
+  const names = Array.from(selected, input => dishes[input.value].name);
+  el('selection').textContent = names.length ? 'В заказе: ' + names.join(', ') : 'Пока ничего не выбрано';
   orderButton.disabled = !selected.length;
   orderButton.textContent = selected.length ? 'Заказать завтрак' : 'Выбери блюдо';
-};
+}
+updateOrder(el('cards').querySelectorAll('[name=dish]:checked'));
 
 const withoutExtras = ['без сметаны', 'без яиц и помидора', 'без помидора и творожного сыра'];
 el('menu').onsubmit = event => {

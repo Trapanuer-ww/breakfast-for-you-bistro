@@ -54,3 +54,17 @@ textarea { width: 100%; font: inherit; }
 .ingredients { padding: 0 3px 10px; }
 .receipt { white-space: pre-line; line-height: 1.7; }
 button:disabled { background: #687164; cursor: default; }
+.hint { margin: -8px 0 20px; color: #55594f; }
+.card { position: relative; grid-template-columns: 70px 1fr auto; }
+.card input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.card:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+.pick { grid-column: 3; grid-row: 1 / 3; align-self: center; background: #eceee7; border-radius: 4px; font-size: 14px; padding: 9px; }
+.pick b, .card:has(:checked) .pick span { display: none; }
+.card:has(:checked) .pick b { display: inline; font-weight: 500; }
+.card:has(:checked) .pick { color: white; background: var(--green); }
+#selection { margin: 18px 0 0; font-weight: 600; }
+.action button { margin-top: 10px; }
+@media(max-width: 480px) {
+  .card { grid-template-columns: 55px 1fr auto; column-gap: 9px; }
+  .card img { width: 55px; }
+}

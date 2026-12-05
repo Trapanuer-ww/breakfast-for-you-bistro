@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffaf2"><title>Столик для любимой</title>
-<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="menu.css?v=multi-2">
 <header><div class="wrap mast"><b>Бистро дома</b><span>Меню на двоих</span></div></header>
 <main class="wrap"><form id="menu">
 <h1 id="dish-title">Завтраки</h1>
+<p class="hint">Выбирай одно или несколько блюд.</p>
 <div class="spread"><figure><img id="featured" src="photos/syrniki.jpg" alt="Сырники"></figure>
 <div class="selection"><div class="cards" role="group" aria-labelledby="dish-title" id="cards"></div>
 <div class="row"><h2 id="drink-title">Напиток</h2><div class="options" role="radiogroup" aria-labelledby="drink-title"><label class="pill"><input name="drink" type="radio" value="Чай" checked> Чай</label><label class="pill"><input name="drink" type="radio" value="Кофе с молоком"> Кофе с молоком</label></div></div>
 <div class="row"><h2 id="treat-title">От повара</h2><div class="options" role="group" aria-labelledby="treat-title"><label class="pill"><input name="treat" type="checkbox" value="Обнимашки"> Обнимашки</label><label class="pill"><input name="treat" type="checkbox" value="Поцелуйчики"> Поцелуйчики</label></div></div>
-<div class="action"><button>Заказать завтрак</button></div></div></div></form>
+<div class="action"><p id="selection" aria-live="polite"></p><button>Заказать завтрак</button></div></div></div></form>
 <section class="note" id="done" hidden><h1 tabindex="-1" id="thanks">Спасибо за заказ, <i>любимая!</i></h1><p>Я уже на кухне. Пока готовлю, пиши — поболтаем.</p><p class="receipt" id="receipt"></p><button id="share">Поделиться заказом</button><p id="status" role="status"></p><textarea aria-label="Текст заказа" id="fallback" readonly hidden></textarea><button class="link" id="back">Изменить заказ</button></section></main>
-<script src="menu.js"></script></html>
+<script src="menu.js?v=multi-2"></script></html>
